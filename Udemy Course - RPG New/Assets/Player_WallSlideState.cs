@@ -9,6 +9,13 @@ public class Player_WallSlideState : EntityState
     public override void Update()
     {
         base.Update();
+
+        if(input.Player.Jump.WasPressedThisFrame())
+        {
+            stateMachine.ChangeState(player.wallJumpState);
+        }
+
+
         HandleWallSlide();
 
         if(player.wallDetected == false)

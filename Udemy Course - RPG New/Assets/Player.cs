@@ -15,6 +15,7 @@ public class Player : MonoBehaviour
     public Player_JumpState jumpState { get; private set; }
     public Player_FallState fallState { get; private set; }
     public Player_WallSlideState wallSlideState { get; private set; }
+    public Player_WallJumpState wallJumpState { get; private set; }
     //EntityState에 stateMachine을 넘겨주는 이유는?
     // 상태 전환 및 업데이트 관리를 위해서입니다.
     // 각 상태는 자신의 상태 머신을 통해 전환 및 업데이트를 수행합니다.
@@ -25,12 +26,14 @@ public class Player : MonoBehaviour
     [Header("Movement details")]
     public float moveSpeed;
     public float jumpForce = 5;
+    public Vector2 wallJumpForce;
+
     [Range(0,1)]
     public float inAirMoveMultiplier = .7f;
     [Range(0,1)]
     public float wallSlideSlowMultiplier = .7f;
     private bool facingRight = true;
-    private int facingDir = 1;
+    public int facingDir { get; private set; } = 1;
     public Vector2 moveInput { get; private set; }
 
     [Header("Collision dection")]
@@ -53,6 +56,7 @@ public class Player : MonoBehaviour
         jumpState = new Player_JumpState(this, stateMachine, "jumpFall");
         fallState = new Player_FallState(this, stateMachine, "jumpFall");
         wallSlideState = new Player_WallSlideState(this, stateMachine, "wallSlide");
+        wallJumpState = new Player_WallJumpState(this, stateMachine, "jumpFall");
 
     }
 
